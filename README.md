@@ -1,61 +1,37 @@
-# Gestion Prix Goncourt (Evaluation métier Python)
+# Gestion du prix Goncourt
 
-## Sommaire
-- [Objectifs](#objectifs)
-- [Fonctionnalités](#fonctionnalités-principales)
-- [Technologies Utilisées](#technologies-utilisées)
-- [Installation](#installation)
-- [Mise en place de la base de données](#mise-en-place-de-la-base-de-données)
+Application console réalisée pour une évaluation métier Python. Elle suit les livres candidats, les tours de sélection et les résultats d’un jury fictif.
 
-### Objectifs
-- Permettre la gestion des livres candidats au Prix Goncourt
-- Suivre les sélections successives (1 ère, 2 ème, finale)
-- Gérer les membres du jury et leurs votes (implémentation future)
-- Produire une documentation (diagramme de classes, use case, mcd et spécifications fonctionnelles)
-- Créer et gérer une base de données en MySQL
-- Implémenter une partie DAO pour gérer les données
-- Produire des résultats fiables (livre gagnant, affichage des votes)
+## Fonctionnalités
 
-### Fonctionnalités principales
-- choix d'un rôle (Utilisateur, Membre du jury ou Président)
-- Affichage des livres dans la sélection actuel 
-- Gestion des sélections (par le Président uniquement)
-- Votes des jurées (simulé avec des insert dans la BDD pour le moment)
-- Affichage des votes (Fonctionnalité du Président)
-- Passage à la sélection suivante (Gérer par le Président)
-- Suppression automatique des votes entre chaques sélections
-- Mise à jour automatique de la liste des livres dans la sélection (en fonction des votes)
-- Détermination du gagnant à la fin (livre avec le plus de votes)
-- Gestion de base de donnée en MySQL
+- Consulter les livres de la sélection en cours.
+- Accéder aux menus membre du jury et président. Le président peut avancer à la sélection suivante, consulter les votes et afficher le livre en tête.
+- Simuler les votes à partir des données et des méthodes de démonstration. La simulation ne doit pas être présentée comme une saisie individuelle des votes prête pour un usage réel.
 
-### Technologies utilisées
-- Python
-- PyMySQL
-- MySQl (phpMyAdmin)
-- Architecture DAO
-- PlantUML
-- Looping
-- Jupiter
-- GitHub
+## Technologies et structure
 
-### Installation
+Python 3, PyMySQL et MySQL. Les entités sont dans `goncourt/models/`, les accès SQL dans `goncourt/daos/` et les parcours console dans `goncourt/menu.py`. Les diagrammes PlantUML et le modèle conceptuel sont dans [`doc/uml/`](doc/uml/).
+
+## Installation et lancement
 
 ```bash
-https://github.com/john7440/Evaluation-Metier-Python.git
+git clone https://github.com/john7440/Evaluation-Metier-Python.git
 cd Evaluation-Metier-Python
+python -m venv .venv
 ```
-### Ouvrir dans PyCharm
-Fichier -> Ouvrir -> Sélectionner le dossier du Projet
 
-### Mise en place de la Base de données
+Activer l’environnement avec `./.venv/Scripts/Activate.ps1` sous PowerShell ou `source .venv/bin/activate` sous Linux/macOS, puis exécuter `python -m pip install PyMySQL`.
 
-#### Option 1: En utilisant un client MySQL
-1. Ouvrir le client MySQL/MariaDB
-2. Copier et coller le contenu de `bdd/goncourt.sql`
-3. Exécuter le Script
+Créer une base locale **vide** nommée `goncourt` et y importer [`bdd/goncourt.sql`](bdd/goncourt.sql). Depuis un terminal Bash, par exemple :
 
-#### Option 2: En ligne de commande
 ```bash
-mysql -u root -p < bdd/goncourt.sql
+mysql -u utilisateur_local -p goncourt < bdd/goncourt.sql
 ```
 
+Remplacer `utilisateur_local` par le compte MySQL de développement et adapter la connexion dans `goncourt/daos/dao.py`, sans commiter de secrets.
+
+```bash
+python -m goncourt.main
+```
+
+Le script SQL contient des `DROP TABLE` et le menu propose une réinitialisation de test. Utiliser uniquement une base d’exercice.
